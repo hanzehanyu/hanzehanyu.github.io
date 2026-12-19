@@ -1,0 +1,59 @@
+<link rel="stylesheet" href="/css/style.css">
+<p style="color:#666; font-size:14px;">支撑座 · 固定座 · 轴承座，支持型号搜索与询价</p>
+<h1>工业零件产品目录</h1>
+<p>
+  <input type="text" id="search" placeholder="输入型号或分类，如 SBR、固定座、20mm" style="width:100%; padding:10px; font-size:15px; margin: 10px 0 20px;">
+</p>
+<div id="product-list">
+  <div class="group" data-cat="支撑座">
+    <h2>支撑座</h2>
+    <ul>
+<p><li data-search="sbr20uu 支撑座 20mm 碳钢">
+<a href="/products/sbr20uu/">SBR20UU</a> — 轴径 20mm，材质 碳钢
+</li></p>
+<p><li data-search="sbr16uu 支撑座 16mm 碳钢">
+<a href="/products/sbr16uu/">SBR16UU</a> — 轴径 16mm，材质 碳钢
+</li></p>
+<p></ul></p>
+  </div>
+  <div class="group" data-cat="固定座">
+    <h2>固定座</h2>
+    <ul>
+<p><li data-search="sc20uu 固定座 20mm 铝合金">
+<a href="/products/sc20uu/">SC20UU</a> — 轴径 20mm，材质 铝合金
+</li></p>
+<p></ul></p>
+  </div>
+  <div class="group" data-cat="轴承座">
+    <h2>轴承座</h2>
+    <ul>
+<p><li data-search="ucp205 轴承座 25mm 铸铁">
+<a href="/products/ucp205/">UCP205</a> — 轴径 25mm，材质 铸铁
+</li></p>
+<p></ul></p>
+  </div>
+</div>
+<script>
+(function () {
+  const input = document.getElementById('search');
+  const groups = document.querySelectorAll('#product-list .group');
+
+  input.addEventListener('input', function () {
+    const kw = this.value.trim().toLowerCase();
+
+    groups.forEach((group) => {
+      const items = group.querySelectorAll('li');
+      let visible = 0;
+
+      items.forEach((li) => {
+        const text = li.getAttribute('data-search') || '';
+        const match = !kw || text.includes(kw);
+        li.style.display = match ? '' : 'none';
+        if (match) visible++;
+      });
+
+      group.style.display = visible > 0 ? '' : 'none';
+    });
+  });
+})();
+</script>
